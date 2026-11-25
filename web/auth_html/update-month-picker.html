@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Выбор месяца для обновления</title>
+    <link rel="stylesheet" href="../css/create-entry-style.css">
+    <link rel="icon" href="../images/8102861711578630445-128.png" type="image/png">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="container">
+            <div class="top-row">
+                <button type="button" class="ghost-btn" onclick="toMainPage()">На главную</button>
+                <span class="kicker">Личный дневник</span>
+            </div>
+            <h2>Выбери месяц для редактирования</h2>
+            <p class="subtitle">Показываются только месяцы, для которых уже есть запись.</p>
+
+            <div id="error" class="error"></div>
+            <div id="monthPickerGrid" class="month-picker-grid"></div>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        checkAuth();
+    </script>
+    <script src="../js/update-month-picker.js"></script>
+</body>
+</html>

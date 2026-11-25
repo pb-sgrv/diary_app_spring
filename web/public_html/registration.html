@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="../css/reg-style.css">
+    <link rel="icon" href="../images/8102861711578630445-128.png" type="image/png">
+</head>
+<body>
+    <div class="ripple-background">
+        <div class="bg-bubble bg-bubble-hero"></div>
+        <div class="bg-bubble bg-bubble-secondary"></div>
+        <div class="bg-bubble bg-bubble-accent"></div>
+        <div class="bg-bubble bg-bubble-side"></div>
+        <div class="bg-bubble bg-bubble-detail"></div>
+    </div>
+    <form id="regForm" class="reg-container">
+        <h1>Регистрация</h1>
+        <div class="input-group">
+            <label for="lastname">Фамилия</label>
+            <input type="text" id="lastname" required>
+        </div>
+        <div class="input-group">
+            <label for="firstname">Имя</label>
+            <input type="text" id="firstname" required>
+        </div>
+        <div class="input-group">
+            <label for="patronymic">Отчество</label>
+            <input type="text" id="patronymic" required>
+        </div>
+        <div class="input-group">
+            <label for="login">Почта</label>
+            <input type="text" id="login" required>
+        </div>
+        <div class="input-group">
+            <label for="password">Пароль</label>
+            <input type="password" id="password" required>
+        </div>
+        <div class="input-group">
+            <label for="dob">Дата рождения</label>
+            <input type="date" id="dob" required>
+        </div>
+
+        <button type="submit">Зарегистрироваться</button>
+
+        <div class="footer">
+            <a href="../public_html/login.html">К авторизации</a>
+        </div>
+        <p id="error"></p>
+    </form>
+    <script src="../js/reg.js"></script>
+</body>
+</html>

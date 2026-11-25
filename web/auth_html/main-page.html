@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой дневник</title>
+    <link rel="stylesheet" href="../css/main-page-style.css">
+    <link rel="icon" href="../images/8102861711578630445-128.png" type="image/png">
+</head>
+<body>
+    <!-- Контент страницы -->
+    <div class="ripple-background">
+        <div class="bg-bubble bg-bubble-hero"></div>
+        <div class="bg-bubble bg-bubble-secondary"></div>
+        <div class="bg-bubble bg-bubble-accent"></div>
+        <div class="bg-bubble bg-bubble-side"></div>
+        <div class="bg-bubble bg-bubble-detail"></div>
+    </div>
+    <div class="container">
+        <h1>Личный дневник</h1>
+        <a href="create-month-entry.html"><button>Создать запись</button></a>
+        <a href="update-month-picker.html"><button>Обновить запись</button></a>
+        <a href="all-months-page.html"><button>Посмотреть записи</button></a>
+        <a href="delete-month-picker.html"><button>Удалить запись</button></a>
+        <button onclick="logout()">Выйти</button>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        checkAuth();
+    </script>
+
+</body>
+</html>

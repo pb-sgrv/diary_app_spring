@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Просмотр всех записей</title>
+    <link rel="icon" href="../images/8102861711578630445-128.png" type="image/png">
+    <link rel="stylesheet" href="../css/all-entries-page-style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="top-bar">
+            <button class="top-btn" onclick="toMainPage()">На главную</button>
+            <button class="top-btn" id="audioToggle" >🔇</button>
+        </header>
+
+        <div class="journal-board">
+            <section class="timeline-panel">
+                <span class="timeline-tape tape-tl" aria-hidden="true"></span>
+                <span class="timeline-tape tape-tr" aria-hidden="true"></span>
+                <span class="timeline-tape tape-bl" aria-hidden="true"></span>
+                <span class="timeline-tape tape-br" aria-hidden="true"></span>
+                <canvas class="starbg"></canvas>
+                <div class="timeline-header">
+                    <h1>Выберите год на линии, чтобы открыть месяцы</h1>
+                </div>
+                <div class="year-timeline" id="yearTimeline"></div>
+            </section>
+
+            <section class="months-panel">
+                <div class="months-header">
+                    <h2 id="monthsTitle">Месяцы</h2>
+                    <span id="monthsCount" class="months-count"></span>
+                </div>
+                <div class="month-grid" id="monthGrid"></div>
+            </section>
+        </div>
+
+    </div>
+    <script src="../js/auth.js"></script>
+    <script>
+        checkAuth();
+    </script>
+    <script src="../js/show-month-entries.js"></script>
+    <script src="../js/timeline-panel-bg.js">
+    </script>
+</body>
+
+</html>

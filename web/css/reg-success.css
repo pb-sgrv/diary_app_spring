@@ -1,0 +1,140 @@
+@import url('./shared-notebook.css');
+
+/* =========================================
+   PAGE BASE
+========================================= */
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    color: var(--text-color);
+    font-family: "Space Mono", monospace;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.success-page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 16px;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.success-shell {
+    /* REG SUCCESS: без доски и маскота, только лёгкая сцена поверх цветных кругов. */
+    width: min(100%, 520px);
+    display: grid;
+    place-items: center;
+}
+
+.success-note {
+    position: relative;
+    width: 100%;
+    padding: 30px 28px 28px;
+    border: var(--border-width) solid #000;
+    border-radius: 4px;
+    background: #f7f2e8;
+    box-shadow:
+        6px 6px 0 #000,
+        0 18px 36px rgba(57, 31, 14, 0.18);
+    transform: rotate(-0.8deg);
+}
+
+.success-note::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    border: 2px solid #000;
+    border-radius: 50%;
+    background: var(--color-orange);
+    box-shadow:
+        inset -2px -2px 0 rgba(0, 0, 0, 0.16),
+        2px 2px 0 rgba(0, 0, 0, 0.45);
+    transform: translateX(-50%);
+}
+
+.kicker {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 0.35rem 0.7rem;
+    border: var(--border-width) solid #000;
+    background: var(--color-blue);
+    box-shadow: var(--shadow-sm);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transform: rotate(-1.4deg);
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-family: "Lexend Mega", sans-serif;
+    font-size: clamp(1.45rem, 5vw, 2rem);
+    line-height: 1.14;
+    text-transform: uppercase;
+}
+
+p {
+    margin: 0 0 22px;
+    max-width: 420px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.55;
+}
+
+button {
+    width: 100%;
+    padding: 13px 16px;
+    border: var(--border-width) solid #000;
+    border-radius: 0;
+    background: var(--color-lime);
+    color: #000;
+    font: inherit;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease;
+}
+
+button:hover {
+    background: #d9ff4d;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #000;
+}
+
+button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #000;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 760px) {
+    .success-page {
+        align-items: start;
+        padding: 22px 14px;
+    }
+
+    .success-note {
+        padding: 28px 20px 22px;
+        transform: rotate(0deg);
+    }
+
+    .bg-bubble {
+        opacity: 0.72;
+    }
+}

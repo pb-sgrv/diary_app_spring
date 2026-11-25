@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <!-- REG SUCCESS: корректный масштаб страницы на мобильных экранах. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация успешна</title>
+    <link rel="stylesheet" href="../css/reg-success.css">
+    <link rel="icon" href="../images/8102861711578630445-128.png" type="image/png">
+</head>
+<body>
+    <!-- REG SUCCESS: общий фон с цветными кругами, как на login/registration. -->
+    <div class="ripple-background" aria-hidden="true">
+        <div class="bg-bubble bg-bubble-hero"></div>
+        <div class="bg-bubble bg-bubble-secondary"></div>
+        <div class="bg-bubble bg-bubble-accent"></div>
+        <div class="bg-bubble bg-bubble-side"></div>
+        <div class="bg-bubble bg-bubble-detail"></div>
+    </div>
+
+    <main class="success-page">
+        <!-- REG SUCCESS: маскот и доска удалены, оставлена только карточка результата. -->
+        <section class="success-shell" aria-label="Регистрация успешна">
+            <div class="success-note">
+                <span class="kicker">Личный дневник</span>
+                <h1>Вы успешно зарегистрированы!</h1>
+                <p>Можно входить и начинать создавать записи.</p>
+                <button type="button" onclick="window.location.href='../public_html/login.html'">
+                    К авторизации
+                </button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

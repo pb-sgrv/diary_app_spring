@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Запись за месяц</title>
+    <link rel="stylesheet" href="../css/month-page-style.css">
+    <link rel="icon" href="../images/8102861711578630445-128.png" type="image/png">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="top-row">
+            <button type="button" class="top-btn" onclick="window.location.href='all-months-page.html'">Назад к хронолинии</button>
+            <button type="button" class="top-btn" onclick="toMainPage()">На главную</button>
+        </header>
+
+        <section class="tva-frame">
+            <div class="frame-head">
+                <h1 id="monthTitle">Загрузка месяца...</h1>
+            </div>
+
+            <div class="monitor-shell">
+                <div class="monitor-grid-overlay"></div>
+                <div class="monitor-scanline"></div>
+                <div id="monthContent" class="monitor-content"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        checkAuth();
+    </script>
+    <script src="../js/get-month.js"></script>
+</body>
+</html>

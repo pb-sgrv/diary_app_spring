@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить запись</title>
+    <link rel="stylesheet" href="../css/create-entry-style.css">
+    <link rel="icon" href="../images/8102861711578630445-128.png" type="image/png">
+
+</head>
+<body data-page-mode="create">
+    <div class="ripple-background">
+        <div class="bg-bubble bg-bubble-hero"></div>
+        <div class="bg-bubble bg-bubble-secondary"></div>
+        <div class="bg-bubble bg-bubble-accent"></div>
+        <div class="bg-bubble bg-bubble-side"></div>
+        <div class="bg-bubble bg-bubble-detail"></div>
+    </div>
+    <div class="page-shell">
+        <div class="container">
+            <div class="top-row">
+                <button type="button" class="ghost-btn" onclick="toMainPage()">На главную</button>
+                <span class="kicker">Личный дневник</span>
+            </div>
+            <h2 id="formTitle">Создать запись</h2>
+            <p class="subtitle" id="formSubtitle">Заполни основные поля и добавь медиа, которое запомнилось за месяц.</p>
+
+            <form id="entry-form">
+                <div class="base-fields">
+                    <label for="month">Месяц</label>
+                    <input type="month" id="month" required>
+
+                    <label for="mood">Настроение (1-10)</label>
+                    <input type="number" id="mood" min="1" max="10" placeholder="1-10" required>
+
+                    <label for="thoughts">Мысли</label>
+                    <textarea id="thoughts" placeholder="Напишите ваши мысли..."></textarea>
+                </div>
+
+                <section class="media-section">
+                    <div class="section-head">
+                        <h3>Песни</h3>
+                        <button class="add-media-btn" type="button" onclick="toggleSearch('songs')">Добавить</button>
+                    </div>
+                    <div class="media-search" id="search-songs" style="display:none;">
+                        <input type="text" id="songQuery" placeholder="Введите название песни">
+                        <button type="button" onclick="searchSongs()">Поиск</button>
+                        <div id="songResults" class="search-results"></div>
+                    </div>
+                    <div id="songs-list" class="selected-media-list"></div>
+                </section>
+
+                <section class="media-section">
+                    <div class="section-head">
+                        <h3>Фильмы</h3>
+                        <button class="add-media-btn" type="button" onclick="toggleSearch('movies')">Добавить</button>
+                    </div>
+                    <div class="media-search" id="search-movies" style="display:none;">
+                        <input type="text" id="movieQuery" placeholder="Введите название фильма">
+                        <button type="button" onclick="searchMovies()">Поиск</button>
+                        <div id="movieResults" class="search-results"></div>
+                    </div>
+                    <div id="movies-list" class="selected-media-list"></div>
+                </section>
+
+                <section class="media-section">
+                    <div class="section-head">
+                        <h3>Сериалы</h3>
+                        <button class="add-media-btn" type="button" onclick="toggleSearch('tv')">Добавить</button>
+                    </div>
+                    <div class="media-search" id="search-tv" style="display:none;">
+                        <input type="text" id="tvQuery" placeholder="Введите название сериала">
+                        <button type="button" onclick="searchTV()">Поиск</button>
+                        <div id="tvResults" class="search-results"></div>
+                    </div>
+                    <div id="series-list" class="selected-media-list"></div>
+                </section>
+
+                <section class="media-section">
+                    <div class="section-head">
+                        <h3>Игры</h3>
+                        <button class="add-media-btn" type="button" onclick="toggleSearch('games')">Добавить</button>
+                    </div>
+                    <div class="media-search" id="search-games" style="display:none;">
+                        <input type="text" id="gameQuery" placeholder="Введите название игры">
+                        <button type="button" onclick="searchGames()">Поиск</button>
+                        <div id="gameResults" class="search-results"></div>
+                    </div>
+                    <div id="games-list" class="selected-media-list"></div>
+                </section>
+
+                <section class="media-section">
+                    <div class="section-head">
+                        <h3>Книги</h3>
+                        <button class="add-media-btn" type="button" onclick="toggleSearch('books')">Добавить</button>
+                    </div>
+                    <div class="media-search" id="search-books" style="display:none;">
+                        <input type="text" id="bookQuery" placeholder="Введите название книги">
+                        <button type="button" onclick="searchBooks()">Поиск</button>
+                        <div id="bookResults" class="search-results"></div>
+                    </div>
+                    <div id="books-list" class="selected-media-list"></div>
+                </section>
+
+                <section class="media-section place-section">
+                    <div class="section-head">
+                        <h3>Места</h3>
+                    </div>
+                    <div class="place-search">
+                        <label for="placeSearchQuery">Поиск по карте</label>
+                        <div class="place-search-row">
+                            <input type="text" id="placeSearchQuery" placeholder="ВДНХ, Эрмитаж, кафе в Москве">
+                            <button type="button" onclick="searchPlaces()">Найти</button>
+                        </div>
+                        <div id="placeSearchResults" class="place-search-results"></div>
+                        <p class="place-search-attribution">
+                            Поиск: OpenStreetMap Nominatim
+                        </p>
+                    </div>
+                    <br>
+                    <h3>Ручное добавление/редактирование</h3>
+                    <div class="place-form">
+                        <label for="placeName">Название</label>
+                        <input type="text" id="placeName" placeholder="ВДНХ, любимое кафе, Санкт-Петербург">
+
+                        <label for="placeLocation">Город / адрес</label>
+                        <input type="text" id="placeLocation" placeholder="Москва, проспект Мира">
+
+                        <label for="placeVisitDate">Дата</label>
+                        <input type="date" id="placeVisitDate">
+
+                        <label for="placeCategory">Категория</label>
+                        <select id="placeCategory">
+                            <option value="other">Другое</option>
+                            <option value="city">Город</option>
+                            <option value="cinema">Кино</option>
+                            <option value="restaurant">Ресторан</option>
+                            <option value="nature">Природа</option>
+                            <option value="cafe">Кафе</option>
+                            <option value="museum">Музей</option>
+                            <option value="park">Парк</option>
+                            <option value="trip">Поездка</option>
+                        </select>
+
+                        <label for="placeMapUrl">Ссылка на карту</label>
+                        <input type="url" id="placeMapUrl" placeholder="https://yandex.ru/maps/...">
+                        <input type="hidden" id="placeLatitude">
+                        <input type="hidden" id="placeLongitude">
+
+                        <label for="placeNotes">Заметка</label>
+                        <textarea id="placeNotes" placeholder="Что там запомнилось?"></textarea>
+
+                        <button class="add-place-btn" type="button" onclick="addPlaceFromForm()">Добавить место</button>
+                    </div>
+                    <div id="places-list" class="selected-media-list"></div>
+                </section>
+
+                <section class="media-section">
+                    <div class="section-head">
+                        <h3>Фотографии</h3>
+                    </div>
+                    <div class="photo-upload-area" id="photoUploadArea">
+                        <p>Перетащите фотографии сюда</p>
+                        <p>или</p>
+                        <label class="upload-btn">
+                            Выбрать файлы
+                            <input
+                                    type="file"
+                                    id="photoInput"
+                                    accept="image/*"
+                                    multiple
+                                    hidden
+                            >
+                        </label>
+                    </div>
+                    <div id="photos-list" class="selected-media-list"></div>
+                </section>
+
+                <div id="error" class="error"></div>
+                <button type="submit" id="submitBtn" class="submit-btn">Сохранить запись</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        checkAuth();
+    </script>
+    <script src="../js/create-update-month-entry.js"></script>
+
+</body>
+</html>

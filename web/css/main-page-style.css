@@ -1,0 +1,219 @@
+@import url('./shared-notebook.css');
+
+body {
+    font-family: 'Space Mono', monospace;
+
+    background-color: var(--bg-color);
+
+    color: var(--text-color);
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    position: relative;
+
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* =========================
+   BACKGROUND
+   Uses shared .ripple-background / .bg-bubble* from shared-notebook.css
+========================= */
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+    position: relative;
+    z-index: 2;
+
+    width: min(100%, 520px);
+
+    background: #fff;
+    border: 3px solid #000;
+    box-shadow: 6px 6px 0px #000;
+
+    padding: 2.5rem 2rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    transform: rotate(-1deg);
+
+    /* 📓 notebook paper */
+    background-image:
+        /* горизонтальные линии */
+        linear-gradient(#00000012 1px, transparent 1px),
+
+        /* красная "полевая" линия */
+        linear-gradient(to right,
+            transparent 54px,
+            rgba(255, 107, 107, 0.5) 54px,
+            rgba(255, 107, 107, 0.5) 56px,
+            transparent 56px
+        );
+
+    background-size: 100% 34px, 100% 100%;
+    background-position: 0 0, 0 0;
+
+    /* лёгкая бумажная текстура */
+    background-blend-mode: multiply;
+    animation: popIn 0.6s cubic-bezier(.2,1.4,.6,1);
+}
+
+
+/* лёгкая бумажная глубина */
+.container::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.03),
+        transparent 30%,
+        transparent 70%,
+        rgba(0,0,0,0.02)
+    );
+
+    pointer-events: none;
+}
+
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.85) rotate(-6deg);
+    }
+    70% {
+        transform: scale(1.03) rotate(1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(-1deg);
+    }
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.container h1 {
+    font-family: 'Lexend Mega', sans-serif;
+
+    font-size: 1.8rem;
+
+    text-transform: uppercase;
+
+    background: var(--color-blue);
+
+    border: var(--border-width) solid #000;
+
+    box-shadow: var(--shadow-sm);
+
+    padding: 0.7rem 1rem;
+
+    width: fit-content;
+
+    transform: rotate(2deg);
+
+    margin-left: 40px;   /* 👉 смещение ближе к центру */
+    margin-bottom: 20px;   /* 👉 смещение ближе к центру */
+}
+
+/* =========================
+   LINKS AS BUTTONS
+========================= */
+
+.container a {
+    text-decoration: none;
+}
+
+.container button {
+    width: calc(100% - 58px);
+    margin-left: 58px;
+
+    padding: 0.75rem 1rem;
+
+    border: var(--border-width) solid #000;
+
+    background: #fff;
+
+    color: #000;
+
+    font-family: 'Space Mono', monospace;
+
+    font-size: 0.95rem;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease;
+}
+
+/* colors per button */
+.container a:nth-of-type(1) button { background: var(--color-lime); }
+.container a:nth-of-type(2) button { background: var(--color-blue); }
+.container a:nth-of-type(3) button { background: var(--color-pink); }
+.container a:nth-of-type(4) button { background: var(--color-purp); }
+
+/* logout */
+.container > button:last-child {
+    background: var(--color-orange);
+}
+
+/* hover */
+.container button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #000;
+}
+
+/* active */
+.container button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0px #000;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 1rem;
+    }
+
+    .container {
+        width: 100%;
+        padding: 1.5rem;
+        transform: none;
+    }
+
+    .container h1 {
+        font-size: 1.3rem;
+    }
+
+    .container button {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .bg-bubble {
+        opacity: 0.5;
+    }
+}

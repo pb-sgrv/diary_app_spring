@@ -1,0 +1,284 @@
+@import url('./shared-notebook.css');
+
+body {
+    font-family: 'Space Mono', monospace;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    position: relative;
+
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* ===== BACKGROUND =====
+   Uses shared .ripple-background / .bg-bubble* from shared-notebook.css */
+
+/* ===== LOGIN CONTAINER ===== */
+
+.login-container {
+    position: relative;
+    z-index: 2;
+
+    width: 420px;
+
+    background: #fff;
+
+    border: var(--border-width) solid #000;
+
+    box-shadow: var(--shadow);
+
+    padding: 2.5rem;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.4rem;
+
+    transform: rotate(-1deg);
+}
+
+/* ===== TITLE ===== */
+
+.login-container h1 {
+    font-family: 'Lexend Mega', sans-serif;
+
+    font-size: 2rem;
+
+    text-transform: uppercase;
+
+    background: var(--color-blue);
+
+    border: var(--border-width) solid #000;
+
+    box-shadow: var(--shadow-sm);
+
+    padding: 0.7rem 1rem;
+
+    display: inline-block;
+
+    width: fit-content;
+
+    transform: rotate(2deg);
+}
+
+/* ===== INPUTS ===== */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
+}
+
+.input-group label {
+    font-weight: 700;
+
+    font-size: 0.9rem;
+
+    text-transform: uppercase;
+}
+
+.input-group input {
+    width: 100%;
+
+    padding: 1rem;
+
+    border: var(--border-width) solid #000;
+
+    background: #fff;
+
+    font-family: 'Space Mono', monospace;
+
+    font-size: 0.95rem;
+
+    font-weight: 700;
+
+    outline: none;
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+}
+
+.input-group input:focus {
+    background: #fafafa;
+
+    transform: translate(-2px, -2px);
+
+    box-shadow: 5px 5px 0px #000;
+}
+
+.input-group input::placeholder {
+    color: #666;
+}
+
+/* ===== BUTTON ===== */
+
+button[type="submit"] {
+    margin-top: 0.5rem;
+
+    padding: 1rem;
+
+    border: var(--border-width) solid #000;
+
+    background: var(--color-lime);
+
+    color: #000;
+
+    font-family: 'Space Mono', monospace;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    display: inline-block;
+
+    box-shadow: 5px 5px 0px #000;
+
+    transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease,
+        background 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    transform: translate(-2px, -2px);
+
+    box-shadow: 7px 7px 0px #000;
+
+    background: #d9ff4d;
+}
+
+button[type="submit"]:active {
+    transform: translate(4px, 4px);
+
+    box-shadow: 1px 1px 0px #000;
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+    text-align: center;
+
+    font-size: 0.85rem;
+
+    padding-top: 0.5rem;
+}
+
+.footer a {
+    display: inline-block;
+
+    color: #000;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    background: var(--color-pink);
+
+    padding: 0.15rem 0.4rem;
+
+    border: 2px solid #000;
+
+    box-shadow: 2px 2px 0px #000;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.footer a:hover {
+    transform: translate(-2px, -2px);
+
+    box-shadow: 4px 4px 0px #000;
+}
+
+.footer a:active {
+    transform: translate(2px, 2px);
+
+    box-shadow: 1px 1px 0px #000;
+}
+
+/* ===== ERROR ===== */
+
+#error {
+    min-height: 20px;
+
+    color: #d40000;
+
+    font-size: 0.85rem;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    background: #ffe0e0;
+
+    border: 2px solid #000;
+
+    padding: 0.5rem;
+
+    display: none;
+
+    box-shadow: 3px 3px 0px #000;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 1rem;
+    }
+
+    .login-container {
+        width: 100%;
+
+        padding: 1.5rem;
+
+        transform: none;
+    }
+
+    .login-container h1 {
+        font-size: 1.4rem;
+    }
+
+    .bg-bubble {
+        opacity: 0.5;
+    }
+}
+
+@keyframes errorPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(-6px);
+    }
+
+    50% {
+        transform: scale(1.03) translateY(0);
+    }
+
+    75% {
+        transform: translateX(-4px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateX(0);
+    }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Авторизация</title>
+    <link rel="stylesheet" href="../css/login-style.css">
+    <link rel="icon" href="../images/8102861711578630445-128.png" type="image/png">
+
+</head>
+<body>
+    <!-- BACKGROUND -->
+    <div class="ripple-background">
+        <div class="bg-bubble bg-bubble-hero"></div>
+        <div class="bg-bubble bg-bubble-secondary"></div>
+        <div class="bg-bubble bg-bubble-accent"></div>
+        <div class="bg-bubble bg-bubble-side"></div>
+        <div class="bg-bubble bg-bubble-detail"></div>
+    </div>
+    <form id="loginForm" class="login-container">
+        <h1>Вход</h1>
+
+        <div class="input-group">
+            <label for="login">Почта</label>
+            <input type="text" id="login" placeholder="example@ex.com" required>
+        </div>
+
+        <div class="input-group">
+            <label for="password">Пароль</label>
+            <input type="password" id="password" placeholder="**********" required>
+        </div>
+
+        <button type="submit">Войти</button>
+
+        <div class="footer">
+            Нет аккаунта?
+            <a href="../public_html/registration.html">Зарегистрироваться</a>
+        </div>
+
+        <p id="error"></p>
+    </form>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", login);
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление записи</title>
+    <link rel="stylesheet" href="../css/delete-entry-style.css">
+    <link rel="icon" href="../images/8102861711578630445-128.png" type="image/png">
+
+</head>
+<body>
+    <!-- background blobs -->
+
+    <div class="ripple-background">
+        <div class="bg-bubble bg-bubble-hero"></div>
+        <div class="bg-bubble bg-bubble-secondary"></div>
+        <div class="bg-bubble bg-bubble-accent"></div>
+        <div class="bg-bubble bg-bubble-side"></div>
+        <div class="bg-bubble bg-bubble-detail"></div>
+    </div>
+    <div class="container">
+
+        <h2>Удалить запись за месяц</h2>
+        <p class="subtitle">Подтверди удаление выбранного месяца.</p>
+        <form id="delete-form">
+            <div class="input-group selected-month-group">
+                <label for="monthLabel">Выбранный месяц</label>
+                <div id="monthLabel" class="selected-month-value">—</div>
+            </div>
+            <input type="hidden" id="month" name="month">
+
+            <div class="actions-row">
+                <button type="button" class="top-btn" onclick="window.location.href='delete-month-picker.html'">
+                    Изменить выбор
+                </button>
+                <button type="submit">
+                    Удалить запись
+                </button>
+            </div>
+        </form>
+        <button type="button" class="top-btn home-btn" onclick="toMainPage()">
+            ← Главная
+        </button>
+        <div id="error" class="error"></div>
+        <div id="success" class="success"></div>
+    </div>
+    <script src="../js/auth.js"></script>
+    <script>
+        checkAuth();
+    </script>
+    <script src="../js/delete-month-entry.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Поиск книг</title>
+    <link rel="stylesheet" href="../../css/tmdb-style.css">
+</head>
+<body>
+    <button onclick="window.location.href='../auth_html/main-page.html'">
+        Главное меню
+    </button>
+    <div class="container">
+        <h1>Поиск книг</h1>
+        <form id="searchForm">
+            <label for="query"></label>
+            <input type="text" id="query" placeholder="Введите название книги" required>
+            <button type="submit">Искать</button>
+        </form>
+        <div id="results"></div>
+    </div>
+    <script src="../../js/auth.js"></script>
+    <script>
+        checkAuth();
+    </script>
+    <script src="../../js/google-books-search.js"></script>
+</body>
+</html>

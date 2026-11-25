@@ -1,0 +1,14 @@
+# Copy this file to config/application-local.yaml and replace every placeholder.
+spring:
+  datasource:
+    password: YOUR_LOCAL_DATABASE_PASSWORD
+
+jwt:
+  # Use a long, random value (at least 32 bytes for HS256).
+  secret: GENERATE_A_LONG_RANDOM_JWT_SECRET
+
+tmdb:
+  token: YOUR_TMDB_READ_ACCESS_TOKEN
+
+rawg:
+  api-key: YOUR_RAWG_API_KEY
