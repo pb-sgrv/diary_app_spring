@@ -1,4 +1,4 @@
-const TMDB_API_URL = "http://localhost/tmdb/search";
+const TMDB_API_URL = "/tmdb/search";
 
 const form = document.getElementById("searchForm");
 const resultsContainer = document.getElementById("results");

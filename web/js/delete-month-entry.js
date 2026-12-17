@@ -1,4 +1,4 @@
-const DELETE_ENTRY_URL = "http://localhost/month-entry/delete";
+const DELETE_ENTRY_URL = "/month-entry/delete";
 const monthLabelEl = document.getElementById("monthLabel");
 const monthInputEl = document.getElementById("month");
 const submitButton = document.querySelector('#delete-form button[type="submit"]');

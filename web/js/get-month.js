@@ -1,4 +1,4 @@
-const GET_ENTRY_URL = "http://localhost/month-entry/get";
+const GET_ENTRY_URL = "/month-entry/get";
 const FALLBACK_COVER_URL = "../public_html/8102861711578630445-128.png";
 
 const params = new URLSearchParams(window.location.search);

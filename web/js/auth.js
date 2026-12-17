@@ -1,6 +1,6 @@
-const API_URL = "http://localhost/auth";
+const API_URL = "/auth";
 // CHANGED: endpoint для проверки, что пользователь реально авторизован по cookie
-const USER_INFO_URL = "http://localhost/users/getUserInfo";
+const USER_INFO_URL = "/users/getUserInfo";
 // CHANGED: shared-promise для защиты от параллельных refresh-запросов
 let refreshInFlight = null;
 
@@ -15,7 +15,7 @@ async function login(event) {
     const login = document.getElementById("login").value;
     const password = document.getElementById("password").value;
 
-    const response = await fetch(`${API_URL}/login`, {
+    const response = await diaryFetch(`${API_URL}/login`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -61,7 +61,7 @@ async function checkAuth() {
 // ---------------- REFRESH ----------------
 async function refreshToken() {
     // CHANGED: refresh token берется из HttpOnly cookie, body не нужен
-    const response = await fetch(`${API_URL}/refresh`, {
+    const response = await diaryFetch(`${API_URL}/refresh`, {
         method: "POST",
         credentials: "include"
     });
@@ -89,7 +89,7 @@ async function authFetch(url, options = {}) {
     // CHANGED: Authorization header больше не ставим вручную
     options.credentials = "include";
 
-    let response = await fetch(url, options);
+    let response = await diaryFetch(url, options);
 
     if (response.status === 401) {
         const refreshed = await ensureFreshSession();
@@ -99,7 +99,7 @@ async function authFetch(url, options = {}) {
         }
 
         // CHANGED: retry уже с обновленными cookie
-        response = await fetch(url, options);
+        response = await diaryFetch(url, options);
     }
 
     return response;
@@ -107,7 +107,7 @@ async function authFetch(url, options = {}) {
 
 // ---------------- LOGOUT ----------------
 async function logout() {
-    await fetch(`${API_URL}/logout`, {
+    await diaryFetch(`${API_URL}/logout`, {
         method: "POST",
         // CHANGED: сервер удаляет auth-cookie
         credentials: "include"

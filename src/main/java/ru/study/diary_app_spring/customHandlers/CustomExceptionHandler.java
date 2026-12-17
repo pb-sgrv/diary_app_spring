@@ -16,7 +16,7 @@ public class CustomExceptionHandler extends ResponseEntityExceptionHandler {
     // Ошибка уникальности, нарушение ограничений БД
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiResponse> handleDataIntegrity(DataIntegrityViolationException e) {
-        ApiResponse response = new ApiResponse(e.getMessage(), HttpStatus.CONFLICT.value());
+        ApiResponse response = new ApiResponse("Data conflict", HttpStatus.CONFLICT.value());
         return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
     }
 
@@ -38,6 +38,11 @@ public class CustomExceptionHandler extends ResponseEntityExceptionHandler {
         ApiResponse response = new ApiResponse(e.getMessage(), HttpStatus.UNAUTHORIZED.value());
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
     }
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ApiResponse> invalidInput(IllegalArgumentException e) {
+        return ResponseEntity.badRequest().body(new ApiResponse("Invalid input", 400));
+    }
+
     // Ловим все остальные RuntimeException
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<ApiResponse> handleRuntime(RuntimeException e) {

@@ -1,4 +1,4 @@
-const GBOOKS_API_URL = "http://localhost/gbooks/search";
+const GBOOKS_API_URL = "/gbooks/search";
 
 const form = document.getElementById("searchForm");
 const resultsContainer = document.getElementById("results");

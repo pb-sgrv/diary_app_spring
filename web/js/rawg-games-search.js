@@ -1,4 +1,4 @@
-const RAWG_API_URL = "http://localhost/rawg/search";
+const RAWG_API_URL = "/rawg/search";
 
 const form = document.getElementById("searchForm");
 const resultsContainer = document.getElementById("results");

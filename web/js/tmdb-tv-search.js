@@ -1,4 +1,4 @@
-const TMDB_SERIES_API_URL = "http://localhost/tmdb/searchTV";
+const TMDB_SERIES_API_URL = "/tmdb/searchTV";
 
 const form = document.getElementById("searchForm");
 const resultsContainer = document.getElementById("results");

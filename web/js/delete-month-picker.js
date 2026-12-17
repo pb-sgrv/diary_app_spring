@@ -1,4 +1,4 @@
-const GET_ALL_ENTRIES_URL = "http://localhost/month-entry/get-all";
+const GET_ALL_ENTRIES_URL = "/month-entry/get-all";
 const FALLBACK_COVER_URL = "../images/8102861711578630445-128.png";
 
 const monthPickerGrid = document.getElementById("monthPickerGrid");

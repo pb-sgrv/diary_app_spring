@@ -17,13 +17,11 @@ import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.web.cors.CorsConfiguration;
-import org.springframework.web.cors.CorsConfigurationSource;
-import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import ru.study.diary_app_spring.customHandlers.CustomAuthenticationSuccessHandler;
 import ru.study.diary_app_spring.customHandlers.JwtAuthenticationFilter;
 
-import java.util.List;
+
 
 @Configuration
 @EnableWebSecurity
@@ -49,7 +47,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(AbstractHttpConfigurer::disable)
+                .csrf(csrf -> csrf.csrfTokenRepository(new CookieCsrfTokenRepository()))
                 .cors(AbstractHttpConfigurer::disable)
                 .exceptionHandling(exception -> exception
                         .authenticationEntryPoint(authenticationEntryPoint())
@@ -57,16 +55,8 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login",
-                                "/dashboard",
-                                "/auth/**",
-                                "/users/regUser",
-                                "/uploads/**",
-                                "/**/*.html",
-                                "/**/*.js",
-                                "/**/*.css",
-                                "/**/*.png",
-                                "/**/*.jpg")
+                        .requestMatchers("/", "/login", "/csrf", "/auth/**", "/users/regUser",
+                                "/public_html/**", "/auth_html/**", "/js/**", "/css/**", "/images/**")
                         .permitAll()
                         .anyRequest().authenticated()
                 )

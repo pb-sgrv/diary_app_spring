@@ -1,4 +1,4 @@
-const API_URL = "http://localhost/users";
+const API_URL = "/users";
 
 // ---------------- REGISTRATION ----------------
 async function registration(event) {
@@ -14,7 +14,7 @@ async function registration(event) {
     const newUser = { firstName, lastName, patronymic, login, password, dateOfBirth };
 
     try {
-        const response = await fetch(`${API_URL}/regUser`, {
+        const response = await diaryFetch(`${API_URL}/regUser`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(newUser)

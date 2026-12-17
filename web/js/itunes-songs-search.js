@@ -1,4 +1,4 @@
-const ITUNES_API_URL = "http://localhost/itunes/search";
+const ITUNES_API_URL = "/itunes/search";
 
 const form = document.getElementById("searchForm");
 const resultsContainer = document.getElementById("results");

@@ -138,13 +138,16 @@ public class MonthEntryServiceImpl implements MonthEntryService{
         Path uploadPath = Paths.get(baseDir, safeLogin, monthDir);
         Files.createDirectories(uploadPath);
         String originalName = file.getOriginalFilename();
-        String extension = "";
-        if (originalName != null && originalName.contains(".")) {
-            extension = originalName.substring(originalName.lastIndexOf("."));
+        String extension = originalName == null ? "" :
+                originalName.substring(originalName.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
+        if (!Set.of("jpg", "jpeg", "png", "gif", "webp", "avif", "heic").contains(extension)) {
+            throw new IllegalArgumentException("Unsupported photo format");
         }
-        String fileName = UUID.randomUUID() + extension;
+        String fileName = UUID.randomUUID() + "." + extension;
         Path fullPath = uploadPath.resolve(fileName);
-        Files.copy(file.getInputStream(), fullPath);
+        try (var input = file.getInputStream()) {
+            Files.copy(input, fullPath);
+        }
         // возвращаем путь, который можно хранить в БД
         return safeLogin + "/" + monthDir + "/" + fileName;
     }

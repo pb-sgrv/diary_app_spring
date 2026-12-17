@@ -1,11 +1,11 @@
 // 🔹 URLs
-const CREATE_ENTRY_URL = "http://localhost/month-entry/create-update";
-const GET_ENTRY_URL = "http://localhost/month-entry/get";
-const ITUNES_API_URL = "http://localhost/itunes/search";
-const TMDB_API_URL = "http://localhost/tmdb/search";
-const TMDB_SERIES_API_URL = "http://localhost/tmdb/searchTV";
-const RAWG_API_URL = "http://localhost/rawg/search";
-const GBOOKS_API_URL = "http://localhost/gbooks/search";
+const CREATE_ENTRY_URL = "/month-entry/create-update";
+const GET_ENTRY_URL = "/month-entry/get";
+const ITUNES_API_URL = "/itunes/search";
+const TMDB_API_URL = "/tmdb/search";
+const TMDB_SERIES_API_URL = "/tmdb/searchTV";
+const RAWG_API_URL = "/rawg/search";
+const GBOOKS_API_URL = "/gbooks/search";
 const NOMINATIM_SEARCH_URL = "https://nominatim.openstreetmap.org/search";
 const FALLBACK_COVER_URL = "../public_html/8102861711578630445-128.png";
 const pageMode = document.body.dataset.pageMode || "create";
@@ -1154,7 +1154,7 @@ photoUploadArea.addEventListener("drop", event => {
     const files = Array.from(event.dataTransfer.files);
 
     files.forEach(file => {
-        if (!file.type.startsWith("image/")) {
+        if (!/\.(jpe?g|png|gif|webp|avif|heic)$/i.test(file.name)) {
             return;
         }
 

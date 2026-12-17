@@ -394,8 +394,9 @@ function renderMonthsOfYear(year) {
                 ${getMoodEmoji(entry.moodRating)}
                 <span>${entry.moodRating ?? "?"}/10</span>
             </div>
-            <div class="thoughts">${entry.thoughts || "Нет заметок"}</div>
+            <div class="thoughts"></div>
         `;
+        card.querySelector(".thoughts").textContent = entry.thoughts || "Нет заметок";
 
         card.addEventListener("mouseenter", () => {
             playPreview(previewSong);
@@ -444,7 +445,7 @@ async function loadMonths() {
     monthsCount.textContent = "";
 
     try {
-        const response = await authFetch("http://localhost/month-entry/get-all");
+        const response = await authFetch("/month-entry/get-all");
 
         if (!response.ok) {
             yearTimeline.innerHTML = `<div class="empty-state">Не удалось загрузить годы.</div>`;

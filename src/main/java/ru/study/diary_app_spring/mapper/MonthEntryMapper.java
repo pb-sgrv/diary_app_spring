@@ -62,7 +62,7 @@ public class MonthEntryMapper {
                 .toList());
 
         dto.setPhotos(entry.getPhotos().stream()
-                .map(p -> new MonthPhotoDTO(p.getId(), toPublicPhotoPath(p.getFilePath()), p.getDescription()))
+                .map(p -> new MonthPhotoDTO(p.getId(), "/uploads/" + p.getId(), p.getDescription()))
                 .toList());
 
         dto.setPlaces(entry.getPlaces().stream()
@@ -189,19 +189,6 @@ public class MonthEntryMapper {
                 .toList());
 
         return entry;
-    }
-
-    private static String toPublicPhotoPath(String storedPath) {
-        if (storedPath == null || storedPath.isBlank()) {
-            return storedPath;
-        }
-
-        if (storedPath.startsWith("/uploads/")) {
-            return storedPath;
-        }
-
-        String normalizedPath = storedPath.startsWith("/") ? storedPath.substring(1) : storedPath;
-        return "/uploads/" + normalizedPath;
     }
 
     public static List<MonthSongDTO> songsToDTO(List<MonthSong> songs) {

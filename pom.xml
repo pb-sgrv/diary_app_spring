@@ -12,7 +12,7 @@
 	<artifactId>diary_app_spring</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>diary_app_spring</name>
-	<description>Shop project for Spring Boot</description>
+	<description>Personal monthly diary with private photos and media search</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -98,6 +98,15 @@
 	</dependencies>
 
 	<build>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+			</resource>
+			<resource>
+				<directory>web</directory>
+				<targetPath>static</targetPath>
+			</resource>
+		</resources>
 		<plugins>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
